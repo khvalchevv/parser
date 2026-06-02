@@ -1,0 +1,17 @@
+[Unit]
+Description=Telegram parser/forwarder
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Поправь путь и пользователя под свой сервер
+WorkingDirectory=/opt/parser
+EnvironmentFile=/opt/parser/.env
+ExecStart=/opt/parser/venv/bin/python /opt/parser/main.py
+Restart=always
+RestartSec=5
+User=parser
+
+[Install]
+WantedBy=multi-user.target
